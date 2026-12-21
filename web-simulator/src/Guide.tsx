@@ -1,0 +1,13 @@
+import React from 'react';
+export const guideSteps=[
+['Criar um Topic','Digite um nome novo, escolha três partições e clique em Criar tópico.','O tópico separa eventos por domínio; as partições permitem paralelismo.','Topic / Partition'],
+['Configurar o evento','Preencha Message Key e Payload e clique em Iniciar novo evento.','A chave orienta o roteamento; o payload carrega os dados de negócio.','ProducerRecord / Key / Payload'],
+['Publicar passo a passo','Clique em Avançar etapa até chegar ao ACK. Observe cada etapa destacada.','A publicação envolve serialização, roteamento, gravação e confirmação. ACK não significa consumo.','Serialization / Partitioner / Append / ACK'],
+['Escalar consumidores','Clique em + Instância no Consumer Group.','Adicionar consumidores redistribui partições; acima do número de partições haverá membros ociosos.','Consumer Group / Rebalance'],
+['Buscar o registro','Na partição que contém o evento, clique em Poll / processar.','O consumidor busca o registro sem ainda confirmar a posição.','Poll / Offset'],
+['Simular falha','Na mesma partição, clique em Falhar antes do commit.','Sem commit, o registro pode ser entregue novamente após recuperação.','At-least-once / Idempotency'],
+['Reprocessar','Clique novamente em Poll / processar na partição.','A posição confirmada não avançou; o mesmo registro pode ser lido novamente.','Replay / Recovery'],
+['Confirmar posição','Clique em Commit offset. Observe o Commit e o Lag.','O commit registra a próxima posição de leitura; o lag diminui neste modelo.','Committed Offset / Consumer Lag'],
+['Comparar grupos','Selecione audit-service no seletor de grupos.','Cada grupo mantém seus próprios offsets e pode ler o mesmo evento.','group.id / Independent offsets']
+] as const;
+export default function Guide({step,active,onToggle,onReset}:{step:number,active:boolean,onToggle:()=>void,onReset:()=>void}){const item=guideSteps[step];return <section className="guide-panel"><div className="guide-head"><h2>Guia interativo</h2><button onClick={onToggle}>{active?'Modo livre':'Iniciar modo guiado'}</button></div>{active&&<><progress max={guideSteps.length} value={step}/>{item?<div aria-live="polite"><small>PASSO {step+1} DE {guideSteps.length} · {item[3]}</small><h3>{item[0]}</h3><p><strong>Faça agora:</strong> {item[1]}</p><p><strong>Por quê?</strong> {item[2]}</p><p className="guide-wait">Aguardando a ação correta no laboratório abaixo…</p></div>:<div aria-live="polite"><h3>✓ Laboratório concluído!</h3><p>Você percorreu publicação, consumo, falha, recuperação e confirmação de offsets.</p></div>}<button onClick={onReset}>Reiniciar guia e laboratório</button></>}</section>}
