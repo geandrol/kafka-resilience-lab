@@ -1,0 +1,22 @@
+export const lessons = [
+["Microsserviços","Microservices","Serviços independentes com responsabilidades delimitadas.","Permitir evolução e implantação independentes, ao custo de complexidade distribuída.","Separe a API de pedidos do serviço de e-mail."],
+["Comunicação","Synchronous / Asynchronous","Comunicação síncrona espera resposta; assíncrona desacopla o processamento no tempo.","Evitar que a API dependa da velocidade do consumidor.","Compare a resposta da API com o processamento posterior."],
+["Arquitetura de eventos","Event-Driven Architecture","Serviços reagem a fatos publicados como eventos.","Reduzir acoplamento direto entre serviços.","Publique EmailRequested e observe o consumidor."],
+["Kafka","Distributed Event Log","Plataforma distribuída de eventos com logs particionados.","Reter eventos e permitir leitura independente.","Publique eventos e observe o log."],
+["Componentes","Producer / Broker / Consumer","Producer publica, broker armazena, consumer lê.","Separar produção, armazenamento e processamento.","Pare o consumidor e publique eventos."],
+["Partições","Topic / Key / Partition","Tópicos organizam eventos; partições são logs ordenados; chaves ajudam no roteamento.","Escalar mantendo ordem por partição.","Compare eventos com a mesma chave."],
+["Grupos e offsets","Consumer Group / Offset","Offsets identificam posições; grupos dividem partições entre membros.","Distribuir trabalho e retomar leitura.","Observe o atraso ao pausar o consumidor."],
+["Replicação","Leader / Follower / ISR","Réplicas mantêm cópias de partições; o líder atende operações.","Tolerar falhas de brokers.","Analise a indisponibilidade de um broker."],
+["Confirmações","Acknowledgments","acks controla a confirmação de publicação pelo broker.","Equilibrar durabilidade e latência.","Compare confirmação e processamento."],
+["Tentativas","Retry / Backoff","Repetir falhas transitórias com intervalos.","Recuperar operações sem sobrecarregar dependências.","Desligue o broker e tente novamente."],
+["Alternativa","Fallback","Executar uma estratégia alternativa após falha.","Preservar funcionalidade ou registrar pendências.","Publique com broker offline."],
+["Proteção","Circuit Breaker","Interromper chamadas após falhas e testar recuperação em half-open.","Evitar cascatas de falhas.","Provoque falhas consecutivas."],
+["Recuperação","Recovery / Replay","Retomar processamento ou republicar eventos pendentes.","Restabelecer o fluxo após indisponibilidade.","Religue o broker e reenvie pendências."],
+["Idempotência","Idempotency","Repetir uma operação sem repetir seu efeito lógico.","Evitar efeitos duplicados em entregas repetidas.","Reenvie um identificador já processado."],
+["Mensagens inválidas","Dead Letter Topic","Tópico separado para eventos que não puderam ser processados.","Isolar falhas e permitir investigação.","Envie um evento inválido."],
+["Consistência","Transactional Outbox","Registrar evento e alteração de negócio na mesma transação local.","Evitar perda entre gravação no banco e publicação.","Analise uma pendência antes da publicação."],
+["Monitoramento","Observability / Consumer Lag","Logs, métricas e rastreamento mostram o estado do sistema.","Detectar atrasos e falhas.","Pare o consumidor e observe o lag."],
+["Testes","Integration Testing","Validar interações entre componentes, além de unidades isoladas.","Detectar erros de configuração e integração.","Teste publicação durante indisponibilidade."],
+["Projeto prático","Distributed Systems","Combine publicação, consumo e recuperação.","Aplicar conceitos em um fluxo de negócio.","Execute um cenário completo de falha e recuperação."],
+["Entrevistas","System Design","Explique decisões e trade-offs de arquitetura.","Demonstrar entendimento além da sintaxe.","Explique por que retry não substitui idempotência."]
+] as const;
