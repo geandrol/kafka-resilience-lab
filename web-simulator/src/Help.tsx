@@ -1,0 +1,30 @@
+import React,{useState,useEffect,useRef} from 'react';
+const glossary:Record<string,[string,string,string]>={
+'Topic':['Log lógico nomeado, dividido em partições.','Organizar eventos por domínio e permitir assinaturas independentes.','KafkaAdmin, NewTopic, retention.ms'],
+'Partições':['Logs ordenados independentes dentro de um tópico.','Distribuir carga e permitir consumo paralelo; ordem garantida apenas dentro da partição.','Partition, partitioner, replication.factor'],
+'Producer':['Cliente que publica registros no Kafka.','Desacoplar quem produz eventos de quem os processa.','KafkaTemplate, ProducerRecord, Serializer'],
+'Message Key':['Chave usada no roteamento do registro.','Manter eventos relacionados na mesma partição quando a estratégia e quantidade de partições permanecem estáveis.','Key serializer, partitioner'],
+'Payload':['Conteúdo de negócio transportado pelo evento.','Comunicar dados necessários ao consumidor.','JSON, Avro, Protobuf, schema'],
+'Broker':['Servidor Kafka que armazena e disponibiliza registros.','Separar publicação e consumo com retenção de dados.','Broker, cluster, leader, ISR'],
+'Consumer Group':['Conjunto de consumidores com o mesmo group.id.','Dividir partições entre instâncias e escalar processamento.','group.id, rebalance, assignment'],
+'Instância':['Uma execução de um consumidor dentro do grupo.','Distribuir trabalho; instâncias excedentes podem ficar ociosas.','Consumer instance, horizontal scaling'],
+'Offset':['Posição de um registro dentro de uma partição.','Identificar registros e retomar leitura. Não é um ID global.','Offset, position, seek'],
+'LEO':['Log End Offset: próxima posição de escrita no log.','Medir o avanço do log e calcular atraso neste modelo.','Log End Offset, high watermark'],
+'Commit':['Registro da próxima posição a consumir pelo grupo.','Retomar após reinício; confirmar após processar reduz risco de perda, mas permite duplicidade.','commitSync, commitAsync, AckMode'],
+'Lag':['Diferença entre fim do log e offset confirmado neste modelo.','Identificar consumidores atrasados.','Consumer Lag, metrics'],
+'Poll':['Operação que busca registros para o consumidor.','Permitir processamento em lotes e manter o ciclo de consumo.','KafkaConsumer.poll, deserializer'],
+'Falha antes do commit':['O processamento pode ocorrer sem confirmação da posição.','Demonstrar por que reentrega e idempotência são importantes.','At-least-once, replay, idempotency'],
+'Retry':['Nova tentativa após falha.','Recuperar falhas transitórias; usar limites e backoff.','Resilience4j, backoff, retry policy'],
+'Fallback':['Estratégia alternativa após falha.','Preservar pendências ou degradar funcionalidade de forma controlada.','Fallback, outbox, durable storage'],
+'DLT':['Tópico de registros que não puderam ser processados.','Isolar mensagens problemáticas para investigação.','DeadLetterPublishingRecoverer, DefaultErrorHandler'],
+'Logs':['Registros cronológicos de operações.','Investigar falhas e acompanhar eventos.','Observability, correlation ID, tracing'],
+'ACK':['Confirmação de publicação pelo broker conforme configuração.','Distinguir publicação confirmada de processamento pelo consumidor.','acks=0, acks=1, acks=all'],
+'Rebalance':['Redistribuição das partições entre membros de um grupo.','Adaptar a atribuição quando consumidores entram ou saem.','Group coordinator, assignor'],
+'HTTP Request':['Solicitação HTTP recebida pela API.','Iniciar uma operação de negócio.','REST, POST, HTTP status'],
+'Event Creation':['Criação de um registro que representa um fato ou solicitação.','Comunicar mudanças sem chamada direta ao consumidor.','Event ID, correlation ID'],
+'Serialization':['Conversão de dados em bytes.','Permitir transmissão e armazenamento pelo Kafka.','Serializer, JSON, Avro'],
+'Partitioning':['Escolha da partição de destino.','Distribuir carga e preservar ordem por partição.','Partitioner, hash'],
+'Topic Routing':['Seleção do tópico de destino.','Separar fluxos de eventos.','ProducerRecord.topic'],
+'Append / Offset':['Adição do registro ao final do log com offset local.','Manter sequência de registros dentro da partição.','Append-only log, offset']
+};
+export default function Help({term,detail,why,technical}:{term:string,detail?:string,why?:string,technical?:string}){const [open,set]=useState(false);const ref=useRef<HTMLDialogElement>(null);const data=glossary[term];useEffect(()=>{if(open&&!ref.current?.open)ref.current?.showModal();},[open]);return <><button type="button" className="help-icon" aria-label={'Ajuda: '+term} title={'Entenda '+term} onClick={()=>set(true)}>?</button><dialog ref={ref} className="help-dialog" onClose={()=>set(false)} onClick={e=>{if(e.target===ref.current)ref.current?.close()}}><div className="help-head"><h2>{term}</h2><button type="button" aria-label="Fechar ajuda" onClick={()=>ref.current?.close()}>×</button></div><h3>O que é?</h3><p>{detail||data?.[0]}</p><h3>Por que utilizar?</h3><p>{why||data?.[1]}</p><h3>Termos técnicos relacionados</h3><p>{technical||data?.[2]}</p><button onClick={()=>ref.current?.close()}>Entendi</button></dialog></>}
