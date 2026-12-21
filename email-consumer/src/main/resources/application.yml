@@ -1,0 +1,16 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: email-consumer
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: email-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.kafkaresiliencelab.consumer
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.kafkaresiliencelab.consumer.EmailRequestedEvent

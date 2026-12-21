@@ -1,0 +1,39 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: email-producer
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        acks: all
+        enable.idempotence: true
+        max.block.ms: 3000
+        request.timeout.ms: 5000
+        delivery.timeout.ms: 10000
+        retries: 0 # Este laboratório delega retries de aplicação ao Resilience4j
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,circuitbreakers,circuitbreakerevents,retries,retryevents
+resilience4j:
+  retry:
+    instances:
+      kafkaPublish:
+        max-attempts: 3
+        wait-duration: 1s
+  circuitbreaker:
+    instances:
+      kafkaPublish:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 15s
+        permitted-number-of-calls-in-half-open-state: 2
+lab:
+  retry-pending-ms: 10000
+  pending-capacity: 1000

@@ -1,0 +1,11 @@
+### Publicar um evento
+POST http://localhost:8080/api/emails
+Content-Type: application/json
+
+{"to":"aluno@exemplo.com","subject":"Olá, Kafka","body":"Meu primeiro evento"}
+
+### Pendências
+GET http://localhost:8080/api/emails/pending
+
+### Reenvio manual
+POST http://localhost:8080/api/emails/pending/retry
